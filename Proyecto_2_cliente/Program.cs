@@ -8,6 +8,14 @@ builder.Services.AddHttpClient<AuthService>(client =>
 {
     client.BaseAddress = new Uri("http://localhost:5036");
 });
+builder.Services.AddHttpClient<ProyectoService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5036");
+});
+builder.Services.AddHttpClient<CatalogService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5036");
+});
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 var app = builder.Build();

@@ -1,0 +1,55 @@
+﻿using Proyecto_2_cliente.Models;
+using System.Net.Http.Headers;
+
+namespace Proyecto_2_cliente.Services
+{
+    public class CatalogService
+    {
+        private readonly HttpClient _httpClient;
+
+        public CatalogService(HttpClient httpClient)
+        {
+            _httpClient = httpClient;
+        }
+
+        public async Task<List<Estado>> ObtenerEstadosProyecto(string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Catalogo/ObtenerEstadosProyecto");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Estado>>>();
+
+            return resultado?["estado"] ?? new List<Estado>();
+        }
+        public async Task<List<Usuario>> ObtenerResponsables(string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Usuario/ObtenerUsuarios");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Usuario>>>();
+
+            return resultado != null &&
+                   resultado.TryGetValue("usuarios", out var usuarios)
+                ? usuarios
+                : new List<Usuario>();
+        }
+    }
+}
