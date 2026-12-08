@@ -10,8 +10,7 @@
         <h2>Gestión de proyectos</h2>
 
         <button class="btn btn-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#modalAgregarProyecto">
+                onclick="nuevoProyecto()">
             + Nuevo proyecto
         </button>
 
@@ -48,18 +47,19 @@
 
             <div class="modal-header">
 
-                <h5 class="modal-title">Agregar proyecto</h5>
+                    <h5 class="modal-title" id="tituloModalProyecto">
+                        Agregar proyecto
+                    </h5>
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                </button>
+                 
 
             </div>
 
             <form id="formAgregarProyecto">
                    @Html.AntiForgeryToken()
-                <div class="modal-body">
+                    <input type="hidden" id="id_proyecto" value="0">
+                   
+                    <div class="modal-body">
 
                     <div class="mb-3">
 
@@ -167,10 +167,11 @@
                         Cancelar
                     </button>
 
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Guardar proyecto
-                    </button>
+                        <button type="submit"
+                                id="btnGuardarProyecto"
+                                class="btn btn-primary">
+                            Guardar proyecto
+                        </button>
 
                 </div>
 
