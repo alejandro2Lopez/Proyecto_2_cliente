@@ -70,5 +70,20 @@ namespace Proyecto_2_cliente.Controllers
 
             return Json(prioridades);
         }
+        [HttpGet]
+        public async Task<IActionResult> ObtenerRoles()
+        {
+            string? token = HttpContext.Session.GetString("Token");
+
+            if (string.IsNullOrEmpty(token))
+                return Unauthorized();
+
+            if (HttpContext.Session.GetString("Rol") != "Administrador")
+                return StatusCode(403);
+
+            var roles = await _catalogService.ObtenerRoles(token);
+
+            return Json(roles);
+        }
     }
 }

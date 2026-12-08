@@ -93,6 +93,26 @@ namespace Proyecto_2_cliente.Services
 
             return resultado?["prioridades"] ?? new List<Prioridad>();
         }
+        public async Task<List<Rol>> ObtenerRoles(string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Catalogo/ObtenerRoles");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response =
+                await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Rol>>>();
+
+            return resultado?["roles"] ?? new List<Rol>();
+        }
     }
+
 
 }

@@ -1,0 +1,219 @@
+﻿@{
+    ViewData["Title"] = "Gestión de usuarios";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-3">
+
+        <h2>Gestión de usuarios</h2>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="btnNuevoUsuario">
+
+            + Nuevo usuario
+
+        </button>
+
+    </div>
+
+    <!-- TABLA DE USUARIOS -->
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered
+                      table-striped table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo electrónico</th>
+                    <th>Fecha registro</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaUsuarios">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL AGREGAR / EDITAR USUARIO -->
+
+<div class="modal fade"
+     id="modalUsuario"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="tituloModalUsuario">
+                    Agregar usuario
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <form id="formUsuario">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       id="id_usuario"
+                       value="0">
+
+                <div class="modal-body">
+
+                    <!-- NOMBRE -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nombre completo
+                        </label>
+
+                        <input type="text"
+                               id="nombre_usuario"
+                               class="form-control"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <!-- CORREO -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input type="email"
+                               id="email_usuario"
+                               class="form-control"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <!-- CONTRASEÑA -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Contraseña
+                        </label>
+
+                        <input type="password"
+                               id="contrasennia"
+                               class="form-control"
+                               autocomplete="new-password"
+                               maxlength="100">
+
+                        <small class="text-muted"
+                               id="mensajeContrasennia">
+                        </small>
+
+                    </div>
+
+
+                    <!-- ROL -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Rol
+                        </label>
+
+                        <select id="id_rol"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Seleccione un rol
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ESTADO -->
+
+                    <div class="mb-3"
+                         id="contenedorEstado">
+
+                        <div class="form-check form-switch">
+
+                            <input type="checkbox"
+                                   class="form-check-input"
+                                   id="activo"
+                                   checked>
+
+                            <label class="form-check-label"
+                                   for="activo">
+                                Usuario activo
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTONES -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarUsuario">
+
+                        Guardar usuario
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/usuario.js"
+            asp-append-version="true"></script>
+}

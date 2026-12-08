@@ -20,6 +20,10 @@ builder.Services.AddHttpClient<TareaService>(client =>
 {
     client.BaseAddress = new Uri("http://localhost:5036");
 });
+builder.Services.AddHttpClient<UsuarioService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5036");
+});
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 var app = builder.Build();
