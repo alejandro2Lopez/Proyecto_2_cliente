@@ -1,8 +1,116 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+
+    <h2 class="fw-bold">Dashboard</h2>
+
+    <p class="text-muted">
+        Bienvenido, @Context.Session.GetString("Nombre")
+    </p>
+
+    <div class="row g-3 mb-4">
+
+  
+
+        <div class="col-md-3">
+
+            <div class="card bg-primary text-white shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h6>Proyectos activos</h6>
+
+                    <h1 id="proyectosActivos">--</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card bg-secondary text-white shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h6>Proyectos cerrados</h6>
+
+                    <h1 id="proyectosCerrados">--</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card bg-success text-white shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h6>Total de tareas</h6>
+
+                    <h1 id="totalTareas">--</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MIS TAREAS -->
+
+        <div class="col-md-3">
+
+            <div class="card bg-dark text-white shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h6>Mis tareas asignadas</h6>
+
+                    <h1 id="misTareas">--</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white">
+
+            <h5 class="mb-0">Tareas por estado</h5>
+
+        </div>
+
+        <div class="card-body"
+             id="contenedorEstados">
+
+            <p class="text-muted">
+                Cargando indicadores...
+            </p>
+
+        </div>
+
+    </div>
+
 </div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js"
+            asp-append-version="true"></script>
+}

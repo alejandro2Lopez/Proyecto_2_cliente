@@ -51,7 +51,13 @@ public class AuthController : Controller
         string nombre = jwt.Claims.FirstOrDefault(c =>
             c.Type == "name" ||
             c.Type == ClaimTypes.Name)?.Value ?? "";
+        string idUsuario = jwt.Claims.FirstOrDefault(c =>
+    c.Type == ClaimTypes.NameIdentifier ||
+    c.Type == "nameid" ||
+    c.Type == "sub"
+)?.Value ?? "";
 
+        HttpContext.Session.SetString("IdUsuario", idUsuario);
         HttpContext.Session.SetString("Rol", rol);
         HttpContext.Session.SetString("Nombre", nombre);
 

@@ -98,5 +98,23 @@ namespace Proyecto_2_cliente.Services
 
             return response.IsSuccessStatusCode;
         }
+        public async Task<List<Tarea>> ObtenerTareas(string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Tarea/ObtenerTareas");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Tarea>>>();
+
+            return resultado?["tareas"] ?? new List<Tarea>();
+        }
     }
 }

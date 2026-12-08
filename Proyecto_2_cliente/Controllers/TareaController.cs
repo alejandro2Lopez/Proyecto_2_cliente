@@ -27,17 +27,30 @@ namespace Proyecto_2_cliente.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> ObtenerTareas(
-            int id_proyecto)
+        public async Task<IActionResult> ObtenerTareas(int id_proyecto)
         {
-            string? token =
-                HttpContext.Session.GetString("Token");
+            string? token = HttpContext.Session.GetString("Token");
+            string? rol = HttpContext.Session.GetString("Rol");
 
             if (string.IsNullOrEmpty(token))
                 return Unauthorized();
 
+            if (!int.TryParse(
+                HttpContext.Session.GetString("IdUsuario"),
+                out int idUsuario))
+            {
+                return Unauthorized();
+            }
+
             var tareas = await _tareaService
                 .ObtenerTareas(id_proyecto, token);
+
+            if (rol != "Administrador")
+            {
+                tareas = tareas
+                    .Where(t => t.id_asignado == idUsuario)
+                    .ToList();
+            }
 
             return Json(tareas);
         }
