@@ -51,5 +51,48 @@ namespace Proyecto_2_cliente.Services
                 ? usuarios
                 : new List<Usuario>();
         }
+        public async Task<List<Estado>> ObtenerEstadosTarea(
+    string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Catalogo/ObtenerEstadosTarea");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response =
+                await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Estado>>>();
+
+            return resultado?["estado"] ?? new List<Estado>();
+        }
+
+
+        public async Task<List<Prioridad>> ObtenerPrioridades(
+            string token)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                "api/Catalogo/ObtenerPrioridades");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            using var response =
+                await _httpClient.SendAsync(request);
+
+            response.EnsureSuccessStatusCode();
+
+            var resultado = await response.Content
+                .ReadFromJsonAsync<Dictionary<string, List<Prioridad>>>();
+
+            return resultado?["prioridades"] ?? new List<Prioridad>();
+        }
     }
+
 }

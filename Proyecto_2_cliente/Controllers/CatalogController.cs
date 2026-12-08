@@ -42,5 +42,33 @@ namespace Proyecto_2_cliente.Controllers
 
             return Json(usuarios);
         }
+        [HttpGet]
+        public async Task<IActionResult> ObtenerEstadosTarea()
+        {
+            string? token = HttpContext.Session.GetString("Token");
+
+            if (string.IsNullOrEmpty(token))
+                return Unauthorized();
+
+            var estados = await _catalogService
+                .ObtenerEstadosTarea(token);
+
+            return Json(estados);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> ObtenerPrioridades()
+        {
+            string? token = HttpContext.Session.GetString("Token");
+
+            if (string.IsNullOrEmpty(token))
+                return Unauthorized();
+
+            var prioridades = await _catalogService
+                .ObtenerPrioridades(token);
+
+            return Json(prioridades);
+        }
     }
 }

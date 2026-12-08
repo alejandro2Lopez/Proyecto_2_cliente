@@ -1,0 +1,267 @@
+﻿@{
+    ViewData["Title"] = "Gestión de tareas";
+
+    bool esAdmin =
+        Context.Session.GetString("Rol") == "Administrador";
+}
+
+<div class="container mt-4"
+     id="contenedorTareas"
+     data-admin="@(esAdmin ? "true" : "false")">
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-3">
+
+        <h2>Gestión de tareas</h2>
+
+        @if (esAdmin)
+        {
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnNuevaTarea"
+                    disabled
+                    onclick="nuevaTarea()">
+
+                + Nueva tarea
+
+            </button>
+        }
+
+    </div>
+
+    <!-- FILTRO DE PROYECTOS -->
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <label class="form-label fw-bold">
+                Seleccionar proyecto
+            </label>
+
+            <select id="filtroProyecto"
+                    class="form-select">
+
+                <option value="">
+                    Seleccione un proyecto
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered
+                      table-striped table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Asignado</th>
+                    <th>Fecha creación</th>
+                    <th>Vencimiento</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaTareas">
+
+                <tr>
+                    <td colspan="9" class="text-center">
+                        Seleccione un proyecto
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL AGREGAR / EDITAR TAREA -->
+
+<div class="modal fade"
+     id="modalTarea"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="tituloModalTarea">
+                    Agregar tarea
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <form id="formTarea">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" id="id_tarea" value="0">
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Título de la tarea
+                        </label>
+
+                        <input type="text"
+                               id="titulo_tarea"
+                               class="form-control"
+                               maxlength="50"
+                               required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea id="descripcion_tarea"
+                                  class="form-control"
+                                  rows="3"
+                                  required></textarea>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Usuario asignado
+                            </label>
+
+                            <select id="id_asignado"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Seleccione un usuario
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Fecha vencimiento
+                            </label>
+
+                            <input type="date"
+                                   id="fecha_vencimiento"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Estado
+                            </label>
+
+                            <select id="id_estado"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Seleccione un estado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Prioridad
+                            </label>
+
+                            <select id="id_prioridad"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Seleccione una prioridad
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarTarea">
+
+                        Guardar tarea
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/tarea.js"
+            asp-append-version="true"></script>
+}
